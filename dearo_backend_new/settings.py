@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 from datetime import timedelta
+import dj_database_url
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -130,3 +132,21 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 10485760  # 10 MB
 # -----------------------------
 GDAL_LIBRARY_PATH = r"D:\dearo_project\env\Lib\site-packages\osgeo\gdal.dll"
 GEOS_LIBRARY_PATH = r"D:\dearo_project\env\Lib\site-packages\osgeo\geos_c.dll"
+
+load_dotenv()
+
+DEBUG = os.getenv("DEBUG", "False") == "True"
+SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-dearo-field-app-2024-secret-key")
+ALLOWED_HOSTS = ["*"]
+
+DATABASES = {
+    'default': dj_database_url.config(
+        default='sqlite:///db.sqlite3'
+    )
+}
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_URL = '/static/'
+
+# Whitenoise setup (for serving static files)
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
